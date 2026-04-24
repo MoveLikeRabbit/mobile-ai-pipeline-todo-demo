@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ── Header: title + live stats ── -->
+    <header class="header">
+      <h1 class="header__title">📋 Todo List</h1>
+      <div class="stats">
+        <span class="stats__item">共 <strong id="stat-total">0</strong> 项</span>
+        <span class="stats__item">已完成 <strong id="stat-completed">0</strong> 项</span>
+        <span class="stats__item">完成率 <strong id="stat-rate">0%</strong></span>
+        <span class="stats__item">今日新增 <strong id="stat-today">0</strong> 项</span>
+      </div>
+    </header>
+
+    <!-- ── Toolbar: search + add button ── -->
+    <div class="toolbar">
+      <div class="toolbar__search">
+        <input type="text" id="search-input"
+               placeholder="🔍 搜索任务标题或标签…"
+               class="search-input">
+      </div>
+      <button id="btn-add-task" class="btn btn--primary">＋ 新增任务</button>
+    </div>
+
+    <!-- ── New task form (hidden by default) ── -->
+    <div id="add-form" class="add-form hidden">
+      <div class="add-form__row">
+        <input type="text" id="task-title-input"
+               class="task-input"
+               placeholder="输入任务标题，按 Enter 添加…"
+               maxlength="200">
+      </div>
+      <div class="add-form__row add-form__meta">
+        <select id="task-priority" class="select">
+          <option value="low">🔵 低优先级</option>
+          <option value="medium" selected>🟡 中优先级</option>
+          <option value="high">🔴 高优先级</option>
+        </select>
+        <input type="date" id="task-duedate" class="input-date" title="截止日期">
+        <input type="text" id="task-tags"
+               class="input-tags"
+               placeholder="标签（逗号分隔）">
+        <button id="btn-confirm-add" class="btn btn--primary btn--sm">添加</button>
+        <button id="btn-cancel-add"  class="btn btn--ghost   btn--sm">取消</button>
+      </div>
+    </div>
+
+    <!-- ── Filter bar: status tabs + sort ── -->
+    <div class="filter-bar">
+      <div class="filter-bar__tabs">
+        <button class="filter-tab active" data-filter="all">全部</button>
+        <button class="filter-tab"        data-filter="active">进行中</button>
+        <button class="filter-tab"        data-filter="completed">已完成</button>
+      </div>
+      <div class="filter-bar__sort">
+        <select id="sort-select" class="select select--sm">
+          <option value="createdAt">按创建时间</option>
+          <option value="priority">按优先级</option>
+          <option value="dueDate">按截止日期</option>
+          <option value="order">手动排序</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ── Task list (rendered by render.js) ── -->
+    <main id="task-list" class="task-list"></main>
+
+    <!-- ── Empty state ── -->
+    <div id="empty-state" class="empty-state hidden">
+      <div class="empty-state__icon">📝</div>
+      <p class="empty-state__text">暂无任务，点击「＋ 新增任务」开始吧！</p>
+    </div>
+
+    <!-- ── Footer: summary + bulk actions ── -->
+    <footer class="footer">
+      <div class="footer__info">
+        <span id="footer-total">共 0 项</span>
+        <span class="footer__sep">|</span>
+        <span id="footer-completed">已完成 0 项</span>
+      </div>
+      <div class="footer__actions">
+        <button id="btn-clear-completed"  class="btn btn--ghost btn--sm">清除已完成</button>
+        <button id="btn-export"           class="btn btn--ghost btn--sm">导出 JSON</button>
+        <button id="btn-import-trigger"   class="btn btn--ghost btn--sm">导入 JSON</button>
+        <input  type="file" id="import-file" accept=".json" class="hidden">
+      </div>
+    </footer>
+
+  </div><!-- /.app -->
+
+  <!-- Scripts loaded in dependency order -->
+  <script src="js/model.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

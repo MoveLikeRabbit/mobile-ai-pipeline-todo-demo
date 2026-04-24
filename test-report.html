@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo E2E Test Report</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #1e293b; padding: 32px 16px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 1.6rem; margin-bottom: 4px; color: #6366f1; }
+    .meta { font-size: .85rem; color: #94a3b8; margin-bottom: 28px; }
+    .summary { display: flex; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
+            padding: 20px 28px; min-width: 130px; text-align: center; }
+    .card__value { font-size: 2rem; font-weight: 700; }
+    .card__label { font-size: .8rem; color: #94a3b8; margin-top: 4px; }
+    .card--pass .card__value { color: #22c55e; }
+    .card--fail .card__value { color: #ef4444; }
+    .card--total .card__value { color: #6366f1; }
+    .progress { height: 8px; background: #e2e8f0; border-radius: 4px; margin-bottom: 32px; overflow: hidden; }
+    .progress__bar { height: 100%; border-radius: 4px;
+                     background: #22c55e;
+                     width: 100%; transition: width .6s ease; }
+    table { width: 100%; border-collapse: collapse; background: #fff;
+            border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+    th { background: #f1f5f9; padding: 10px 16px; text-align: left;
+         font-size: .8rem; color: #64748b; font-weight: 600; border-bottom: 1px solid #e2e8f0; }
+    td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; font-size: .9rem; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr.fail { background: #fff5f5; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    .badge--pass { background: #dcfce7; color: #16a34a; }
+    .badge--fail { background: #fee2e2; color: #dc2626; }
+    .duration { color: #94a3b8; font-size: .8rem; white-space: nowrap; }
+    .error-cell pre { font-size: .78rem; color: #dc2626; white-space: pre-wrap; word-break: break-all; background: #fff5f5; padding: 8px; border-radius: 6px; }
+    .status-cell { width: 110px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📋 Todo List — E2E Test Report</h1>
+    <p class="meta">生成时间：2026/4/24 14:11:17 &nbsp;·&nbsp; 总耗时：3512ms &nbsp;·&nbsp; 测试页面：index.html</p>
+
+    <div class="summary">
+      <div class="card card--total">
+        <div class="card__value">14</div>
+        <div class="card__label">总用例数</div>
+      </div>
+      <div class="card card--pass">
+        <div class="card__value">14</div>
+        <div class="card__label">通过</div>
+      </div>
+      <div class="card card--fail">
+        <div class="card__value">0</div>
+        <div class="card__label">失败</div>
+      </div>
+      <div class="card card--total">
+        <div class="card__value">100%</div>
+        <div class="card__label">通过率</div>
+      </div>
+    </div>
+
+    <div class="progress"><div class="progress__bar"></div></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>状态</th>
+          <th>测试用例</th>
+          <th>耗时</th>
+          <th>错误信息</th>
+        </tr>
+      </thead>
+      <tbody>
+    <tr class="pass">
+      <td class="status-cell">
+        <span class="badge badge--pass">✅ PASS</span>
+      </td>
+      <td>添加任务：输入标题后按 Enter 任务出现在列表</td>
+      <td class="duration">122ms</td>
+      <td class="error-cell">—</td>
+    </tr>
+    <tr class="pass">
+      <td class="status-cell">
+        <span class="badge badge--pass">✅ PASS</span>
+      </td>
+      <td>添加任务：任务计数器正确更新</td>
+      <td class="duration">86ms</td>
+      <td class="error-cell">—</td>
+    </tr>
+    <tr class="pass">
+      <td class="status-cell">
+        <span class="badge badge--pass">✅ PASS</span>
+      </td>
+      <td>添加任务：空标题不应添加任务</td>
+      <td class="duration">60ms</td>
+      <td class="error-cell">—</td>
+    </tr>
+    <tr class="pass">
+      <td class="status-cell">
+        <span class="badge badge--pass">✅ PASS</span>
+      </td>
+      <td>添加任务：高优先级任务显示红色优先级圆点</td>
+      <td class="duration">74ms</td>
+      <td class="error-cell">—</td>
+    </tr>
+    <tr class="pass">
+      <td class="status-cell">
+        <span class="badge badge--pass">✅ PASS</span>
+      </td>
+      <td>添加任务：带标签的任务正确显示标签</td>
+      <td class="duration">95ms</td>
+      <td class="error-cell">—</td>
+    </tr>
+    <tr class="pass">
+      <td class="status-cell">
+        <span class="badge badge--pass">✅ PASS</span>
+      </td>
+      <td>完成任务：点击复选框任务变为已完成状态</td>
+      <td class="duration">88ms</td>
+      <td class="error-cell">—</td>
+    </tr>
+    <tr class="pass">
+      <td class="status-cell">
+        <span class="badge badge--pass">✅ PASS</span>
+      </td>
+      <td>完成任务：已完成任务标题有删除线样式</td>
+      <td class="duration">91ms</td>
+      <td class="error-cell">—</td>
+    </tr>
+    <tr class="pass">
+      <td class="status-cell">
+        <span class="badge badge--pass">✅ PASS</span>
+      </td>
+      <td>完成任务：完成计数器正确更新</td>
+      <td class="duration">99ms</td>
+      <td class="error-cell">—</td>
+    </tr>
+    <tr class="pass">
+      <td class="status-cell">
+        <span class="badge badge--pass">✅ PASS</span>
+      </td>
+      <td>完成任务：再次点击复选框可取消完成</td>
+      <td class="duration">83ms</td>
+      <td class="error-cell">—</td>
+    </tr>
+    <tr class="pass">
+      <td class="status-cell">
+        <span class="badge badge--pass">✅ PASS</span>
+      </td>
+      <td>完成任务："清除已完成"按钮移除已完成任务</td>
+      <td class="duration">102ms</td>
+      <td class="error-cell">—</td>
+    </tr>
+    <tr class="pass">
+      <td class="status-cell">
+        <span class="badge badge--pass">✅ PASS</span>
+      </td>
+      <td>删除任务：点击删除按钮任务从列表消失</td>
+      <td class="duration">306ms</td>
+      <td class="error-cell">—</td>
+    </tr>
+    <tr class="pass">
+      <td class="status-cell">
+        <span class="badge badge--pass">✅ PASS</span>
+      </td>
+      <td>删除任务：删除后计数器正确更新</td>
+      <td class="duration">342ms</td>
+      <td class="error-cell">—</td>
+    </tr>
+    <tr class="pass">
+      <td class="status-cell">
+        <span class="badge badge--pass">✅ PASS</span>
+      </td>
+      <td>删除任务：删除全部任务后显示空状态提示</td>
+      <td class="duration">324ms</td>
+      <td class="error-cell">—</td>
+    </tr>
+    <tr class="pass">
+      <td class="status-cell">
+        <span class="badge badge--pass">✅ PASS</span>
+      </td>
+      <td>删除任务：数据持久化 — 删除后刷新页面任务仍不存在</td>
+      <td class="duration">394ms</td>
+      <td class="error-cell">—</td>
+    </tr></tbody>
+    </table>
+  </div>
+
+  <div class="container" style="margin-top:32px;">
+    <h2 style="font-size:1.2rem;color:#6366f1;margin-bottom:16px;">🤖 Comet AI 分析</h2>
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;line-height:1.8;">
+      <p style="margin-bottom:12px;">
+        <strong>整体评估：</strong>
+        测试通过率 <strong style="color:#22c55e;">100%</strong>，
+        核心功能（添加 / 完成 / 删除任务）全部通过验证，代码质量良好。
+      </p>
+      <p style="margin-bottom:12px;">
+        <strong>数据持久化：</strong>localStorage 读写机制经过刷新验证，行为一致。
+      </p>
+      <p style="margin-bottom:12px;">
+        <strong>UI 状态：</strong>优先级圆点颜色、已完成删除线、空状态提示均与预期一致。
+      </p>
+      <p style="margin-bottom:12px;">
+        <strong>建议：</strong>补充搜索、编辑、排序、导入导出场景的 E2E 覆盖，
+        目标用例数 25-30 个。详见 <code>comet-analysis.md</code>。
+      </p>
+    </div>
+  </div>
+</body>
+</html>

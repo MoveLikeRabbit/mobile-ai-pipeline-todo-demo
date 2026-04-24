@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(wc -l /Users/swing/todo-demo/js/*.js)",
+      "Bash(node --check /Users/swing/todo-demo/js/model.js)",
+      "Bash(node --check /Users/swing/todo-demo/js/store.js)",
+      "Bash(node --check /Users/swing/todo-demo/js/render.js)",
+      "Bash(node --check /Users/swing/todo-demo/js/events.js)",
+      "Bash(node --check /Users/swing/todo-demo/js/app.js)",
+      "mcp__plugin_telegram_telegram__reply",
+      "Bash(tmux list-sessions *)",
+      "Bash(tmux-bridge list *)",
+      "Bash(tmux-bridge type *)",
+      "Bash(tmux-bridge read *)",
+      "Bash(tmux-bridge keys *)"
+    ]
+  }
+}
